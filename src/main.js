@@ -295,10 +295,12 @@ async function bagMenu(inBattle) {
 function settingScreen() {
   screen(`${topBar('⚙️ せってい', title)}<div class="setbox"><p>📦 バージョン <b>Ver${VERSION}</b></p>
     <button class="btn main" id="chlog">📜 アップデート履歴</button>
+    <button class="btn" id="smus">🎵 おんがくに ついて</button>
     <button class="btn" id="supd">🔄 最新に こうしん</button>
     <button class="btn" id="skeep">${S.id ? '☁️ ID「' + esc(S.id) + '」で ほぞん中' : '💾 きろくを ネットにも ほぞんする'}</button></div>`);
   bindBack(title);
   $('#chlog').onclick = () => { SE.play('select'); changelogScreen(); };
+  $('#smus').onclick = () => { SE.play('select'); screen(`${topBar('🎵 おんがくに ついて', settingScreen)}<div class="chlog">${MUSIC_CREDIT}</div>`); bindBack(settingScreen); };
   $('#supd').onclick = () => appUpdate();
   $('#skeep').onclick = () => keepScreen();
 }
